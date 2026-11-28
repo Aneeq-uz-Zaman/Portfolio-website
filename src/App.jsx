@@ -22,17 +22,30 @@ function SpotlightEffect() {
   const divRef = useRef(null);
   useEffect(() => {
     const el = divRef.current;
-    if (!el) return;
-    const fn = (e) => {
-      el.style.background = `radial-gradient(620px at ${e.clientX}px ${e.clientY}px,rgba(46,211,183,0.038),transparent 80%)`;
+    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let raf = 0, x = 0, y = 0;
+    const paint = () => {
+      raf = 0;
+      el.style.transform = `translate3d(${x - 310}px, ${y - 310}px, 0)`;
+      el.style.opacity = '1';
     };
-    window.addEventListener('mousemove', fn, { passive: true });
-    return () => window.removeEventListener('mousemove', fn);
+    const fn = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    window.addEventListener('pointermove', fn, { passive: true });
+    return () => { window.removeEventListener('pointermove', fn); if (raf) cancelAnimationFrame(raf); };
   }, []);
+  /* A small GPU-composited layer moved with transform — no full-screen repaints */
   return (
     <div
       ref={divRef}
-      style={{ position:'fixed', inset:0, zIndex:1, pointerEvents:'none', transition:'background 0.12s' }}
+      style={{
+        position:'fixed', top:0, left:0, width:620, height:620, zIndex:1, pointerEvents:'none',
+        opacity:0, willChange:'transform',
+        background:'radial-gradient(circle closest-side, rgba(46,211,183,0.06), transparent)',
+      }}
     />
   );
 }
@@ -83,15 +96,18 @@ export default function App() {
         {/* Static gradient layers (z-index: -50) */}
         <div className="fixed inset-0 -z-50 pointer-events-none">
           <div className="absolute inset-0 bg-gradient-to-br from-[#061018] via-[#0b1b26] to-[#112838]" />
+          {/* Radial gradients instead of blur-3xl filters: same look, far cheaper */}
           <motion.div
-            animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.3, 0.2] }}
+            animate={{ opacity: [0.5, 0.9, 0.5] }}
             transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-40 -left-40 h-[26rem] w-[26rem] rounded-full bg-accent-1/20 blur-3xl"
+            className="absolute -top-40 -left-40 h-[30rem] w-[30rem] rounded-full"
+            style={{ background: 'radial-gradient(circle closest-side, rgba(46,211,183,0.28), transparent)', willChange: 'opacity' }}
           />
           <motion.div
-            animate={{ scale: [1, 1.12, 1], opacity: [0.2, 0.32, 0.2] }}
+            animate={{ opacity: [0.5, 0.9, 0.5] }}
             transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-            className="absolute -bottom-48 -right-44 h-[28rem] w-[28rem] rounded-full bg-accent-2/20 blur-3xl"
+            className="absolute -bottom-48 -right-44 h-[32rem] w-[32rem] rounded-full"
+            style={{ background: 'radial-gradient(circle closest-side, rgba(255,138,61,0.28), transparent)', willChange: 'opacity' }}
           />
         </div>
 

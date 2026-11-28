@@ -18,14 +18,15 @@
 
 * {
   box-sizing: border-box;
-  /* Custom cursor is handled by React */
+}
+
+/* Native cursor hidden only when the custom cursor is actually active (mouse devices) */
+html.has-custom-cursor,
+html.has-custom-cursor * {
   cursor: none !important;
 }
 
-/* Restore default cursor on mobile (no custom cursor there) */
-@media (hover: none) {
-  * { cursor: auto !important; }
-}
+html { -webkit-tap-highlight-color: transparent; }
 
 body {
   margin: 0;
@@ -79,8 +80,16 @@ a {
 .glass-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  backdrop-filter: blur(16px);
   border-radius: 20px;
+}
+
+/* Backdrop blur over a live WebGL canvas is the biggest scroll-lag source:
+   only enable it (lighter) on capable desktop devices. */
+@media (hover: hover) and (pointer: fine) {
+  .glass-card { backdrop-filter: blur(8px); }
+}
+@media (hover: none), (pointer: coarse) {
+  .glass-card { background: rgba(10, 26, 38, 0.82); }
 }
 
 .heading-gradient {
@@ -123,8 +132,11 @@ a {
 .left-1\/2 { left: 50%; }
 .-translate-x-1\/2 { transform: translateX(-50%); }
 .z-50 { z-index: 50; }
-.backdrop-blur-xl { backdrop-filter: blur(24px); }
-.backdrop-blur-lg { backdrop-filter: blur(16px); }
+.backdrop-blur-xl { backdrop-filter: blur(14px); }
+.backdrop-blur-lg { backdrop-filter: blur(10px); }
+@media (hover: none), (pointer: coarse) {
+  .backdrop-blur-xl, .backdrop-blur-lg { backdrop-filter: none; background-color: rgba(7, 16, 24, 0.9); }
+}
 .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
 .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
 .hover\:scale-105:hover { transform: scale(1.05); }
@@ -438,10 +450,39 @@ nav { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
 /* ── Loading screen — no cursor flash ───────────────────────────────────── */
-.loading-screen * { cursor: none !important; }
 
 /* ── Focus ring using accent color ───────────────────────────────────────── */
 :focus-visible { outline: 2px solid rgba(46,211,183,0.6); outline-offset: 2px; }
 
 /* ── Smooth rendering for WebGL canvas ───────────────────────────────────── */
 canvas { display: block; }
+
+/* ── Hero portrait ring / chips ──────────────────────────────────────────── */
+.hero-ring {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 160%; aspect-ratio: 1;
+  margin: -80% 0 0 -80%;
+  background: conic-gradient(from 0deg, #2ed3b7, #ff8a3d, #ffe19a, #2ed3b7);
+  animation: heroSpin 6s linear infinite;
+  will-change: transform;
+}
+@keyframes heroSpin { to { transform: rotate(360deg); } }
+
+.hero-chip { animation: chipFloat 4s ease-in-out infinite; will-change: transform; }
+@keyframes chipFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -10px; }
+}
+
+/* ── Marquee ─────────────────────────────────────────────────────────────── */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { animation: marquee 32s linear infinite; will-change: transform; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring, .hero-chip, .marquee-track { animation: none; }
+}

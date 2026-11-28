@@ -25,7 +25,7 @@ function CountUp({ to, suffix = '', decimals = 0, duration = 2 }) {
 }
 
 const stats = [
-  { to: 3.60, suffix: '', decimals: 2, label: 'CGPA' },
+  { to: 3.54, suffix: '', decimals: 2, label: 'CGPA' },
   { to: 20,   suffix: '+',             label: 'Projects Completed' },
   { display: '1.5+',                   label: 'Years Experience' },
   { to: 100,  suffix: '%',             label: 'Commitment' },
@@ -37,7 +37,7 @@ const techs = [
 ];
 
 export default function AboutPage() {
-  const profileImage = '/WhatsApp Image 2026-04-09 at 8.15.30 PM.jpeg';
+  const profileImage = '/profile.jpg';
 
   return (
     <div className="section-shell">

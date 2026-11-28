@@ -130,10 +130,28 @@ function AnimatedTitle() {
   );
 }
 
+/* ── Infinite tech marquee (pure CSS, GPU transform) ─────────────────────── */
+const techStack = ['Python', 'React', 'Node.js', 'MongoDB', 'Express', 'Next.js', 'Pandas', 'Selenium', 'Tailwind', 'Three.js', 'SQL', 'Git'];
+
+function TechMarquee() {
+  const items = [...techStack, ...techStack];
+  return (
+    <div className="marquee-mask overflow-hidden mb-14 py-3 border-y border-white/10">
+      <div className="marquee-track flex gap-4 w-max">
+        {items.map((t, i) => (
+          <span key={i} className="px-5 py-2 rounded-full text-sm font-semibold text-gray-200 border border-white/15 bg-white/5 whitespace-nowrap">
+            <span className="text-accent-2 mr-2">✦</span>{t}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ── Page data ────────────────────────────────────────────────────────────── */
 const stats = [
   { to: 20,   suffix: '+',  label: 'Projects Completed' },
-  { to: 3.60, suffix: '',   decimals: 2, label: 'Current CGPA' },
+  { to: 3.54, suffix: '',   decimals: 2, label: 'Current CGPA' },
   { to: 100,  suffix: '%',  label: 'Delivery Commitment' },
   { display: '24/7',        label: 'Problem Solving Mode' },
 ];
@@ -220,6 +238,8 @@ export default function HomePage() {
             </motion.div>
           </motion.div>
         </div>
+
+        <TechMarquee />
 
         {/* ── Stats ── */}
         <motion.div

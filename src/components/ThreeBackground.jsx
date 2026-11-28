@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, Suspense } from 'react';
+import React, { useRef, useMemo, useState, useEffect, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 
 function Particles({ count = 100 }) {
@@ -70,32 +70,38 @@ function RotatingKnot({ position }) {
   );
 }
 
-function Scene() {
+function Scene({ light }) {
   return (
     <>
-      <ambientLight intensity={0.35} />
-      <pointLight position={[8, 8, 4]}   intensity={0.7} color="#2ed3b7" />
-      <pointLight position={[-8, -4, -4]} intensity={0.4} color="#ff8a3d" />
-      <Particles count={100} />
+      <ambientLight intensity={0.5} />
+      <Particles count={light ? 45 : 120} />
       <FloatingIco position={[-5.5,  2,   -4]} color="#2ed3b7" speed={0.8} scale={0.9} />
       <FloatingIco position={[ 6,   -1.5, -5]} color="#ff8a3d" speed={1.2} scale={0.7} />
-      <FloatingIco position={[-1.5, -4,   -7]} color="#8cf1de" speed={0.6} scale={1.4} />
-      <FloatingIco position={[ 3.5,  4,   -6]} color="#ffd2b3" speed={1.0} scale={0.5} />
-      <RotatingKnot position={[5.5, -0.5, -7]} />
+      {!light && <FloatingIco position={[-1.5, -4,   -7]} color="#8cf1de" speed={0.6} scale={1.4} />}
+      {!light && <FloatingIco position={[ 3.5,  4,   -6]} color="#ffd2b3" speed={1.0} scale={0.5} />}
+      {!light && <RotatingKnot position={[5.5, -0.5, -7]} />}
     </>
   );
 }
 
 export default function ThreeBackground() {
+  const [light, setLight] = useState(null);
+  useEffect(() => {
+    const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const lowCores = (navigator.hardwareConcurrency || 8) <= 4;
+    setLight(coarse || lowCores || window.innerWidth < 768);
+  }, []);
+  if (light === null) return null;
+
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: -10, pointerEvents: 'none' }}>
       <Canvas
         camera={{ position: [0, 0, 9], fov: 55 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        dpr={[1, 1.5]}
+        gl={{ antialias: false, alpha: true, powerPreference: 'default' }}
+        dpr={light ? 1 : [1, 1.25]}
       >
         <Suspense fallback={null}>
-          <Scene />
+          <Scene light={light} />
         </Suspense>
       </Canvas>
     </div>

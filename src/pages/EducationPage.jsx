@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { staggerContainer, cardVariant, fadeInUp, fadeInLeft, fadeInRight } from '../utils/motionVariants';
 
 const subjects = ['Data Structures & Algorithms','Machine Learning','Statistical Analysis','Database Systems','Software Engineering','Data Mining & Warehousing'];
-const achievements = ['Strong CGPA 3.60/4.0 in Data Science','Excellent Performance in ICS (83.8%)','Outstanding Matric Results (94.4%)','CS Foundation Since Matric','Consistent Academic Excellence','Currently Pursuing Advanced Data Science'];
+const achievements = ['Strong CGPA 3.54/4.0 in Data Science','Excellent Performance in ICS (83.8%)','Outstanding Matric Results (94.4%)','CS Foundation Since Matric','Consistent Academic Excellence','Currently Pursuing Advanced Data Science'];
 
 const timeline = [
-  { year:'2024–2028', title:'BS Data Science', school:'PUCIT (New Campus), Lahore', note:'Current CGPA: 3.60/4.0', badge:'Currently Enrolled', badgeColor:'rgba(34,197,94,0.15)', badgeText:'#4ade80', dotColor:'#2ed3b7', side:'left' },
+  { year:'2024–2028', title:'BS Data Science', school:'PUCIT (New Campus), Lahore', note:'Current CGPA: 3.54/4.0', badge:'Currently Enrolled', badgeColor:'rgba(34,197,94,0.15)', badgeText:'#4ade80', dotColor:'#2ed3b7', side:'left' },
   { year:'2024',      title:'Intermediate (ICS)',   school:'Punjab College, Lahore',           note:'Score: 1006/1200',       badge:'Completed',          badgeColor:'rgba(96,165,250,0.15)', badgeText:'#60a5fa', dotColor:'#ff0080', side:'right' },
   { year:'2022',      title:'Matriculation (CS)',   school:'Govt. Central Model High School, Lahore', note:'Score: 1038/1100', badge:'Completed',          badgeColor:'rgba(192,132,252,0.15)',badgeText:'#c084fc', dotColor:'#a78bfa', side:'left' },
 ];
@@ -59,7 +59,7 @@ export default function EducationPage() {
                 whileHover={{ scale: 1.04 }}
                 className="inline-block bg-white/5 border border-[#00d4ff]/50 px-8 py-4 rounded-lg"
               >
-                <span className="text-3xl md:text-4xl font-black heading-gradient">CGPA: 3.60/4.0</span>
+                <span className="text-3xl md:text-4xl font-black heading-gradient">CGPA: 3.54/4.0</span>
               </motion.div>
               <p className="mt-4 text-lg text-gray-300">2024 – 2028 (Currently Enrolled)</p>
             </motion.div>

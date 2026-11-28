@@ -1,57 +1,81 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
+/* Only real mouse/trackpad devices get the custom cursor. Touch devices fire
+   emulated mouse events on tap, which used to leave the cursor stuck. */
+const canHover = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 export default function CustomCursor() {
+  const [enabled, setEnabled]   = useState(false);
   const [visible, setVisible]   = useState(false);
   const [hovering, setHovering] = useState(false);
   const [clicking, setClicking] = useState(false);
 
-  /* Raw position — updated directly on every mousemove */
   const mx = useMotionValue(-200);
   const my = useMotionValue(-200);
 
-  /* Dot tracks cursor with no lag (very high stiffness) */
-  const dotX = useSpring(mx, { damping: 40, stiffness: 1400, restDelta: 0.001 });
-  const dotY = useSpring(my, { damping: 40, stiffness: 1400, restDelta: 0.001 });
-
-  /* Ring has a gentle but not excessive lag */
-  const ringX = useSpring(mx, { damping: 32, stiffness: 400, restDelta: 0.001 });
-  const ringY = useSpring(my, { damping: 32, stiffness: 400, restDelta: 0.001 });
+  const dotX = useSpring(mx, { damping: 40, stiffness: 1400, restDelta: 0.01 });
+  const dotY = useSpring(my, { damping: 40, stiffness: 1400, restDelta: 0.01 });
+  const ringX = useSpring(mx, { damping: 32, stiffness: 400, restDelta: 0.01 });
+  const ringY = useSpring(my, { damping: 32, stiffness: 400, restDelta: 0.01 });
 
   useEffect(() => {
-    const onMove = (e) => { mx.set(e.clientX); my.set(e.clientY); setVisible(true); };
-    const onOver = (e) => { if (e.target.closest('a, button, [data-hover]')) setHovering(true);  };
-    const onOut  = (e) => { if (e.target.closest('a, button, [data-hover]')) setHovering(false); };
-    const onDown = () => setClicking(true);
-    const onUp   = () => setClicking(false);
-
-    window.addEventListener('mousemove',  onMove);
-    document.addEventListener('mouseover',  onOver);
-    document.addEventListener('mouseout',   onOut);
-    window.addEventListener('mousedown',  onDown);
-    window.addEventListener('mouseup',    onUp);
-
-    return () => {
-      window.removeEventListener('mousemove',  onMove);
-      document.removeEventListener('mouseover',  onOver);
-      document.removeEventListener('mouseout',   onOut);
-      window.removeEventListener('mousedown',  onDown);
-      window.removeEventListener('mouseup',    onUp);
-    };
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setEnabled(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
-  if (!visible) return null;
+  useEffect(() => {
+    document.documentElement.classList.toggle('has-custom-cursor', enabled);
+    if (!enabled) { setVisible(false); return; }
+
+    const isMouse = (e) => e.pointerType === 'mouse';
+    const sel = 'a, button, [data-hover]';
+
+    const onMove = (e) => {
+      if (!isMouse(e)) return;
+      mx.set(e.clientX); my.set(e.clientY);
+      setVisible(true);
+    };
+    const onOver = (e) => { if (isMouse(e) && e.target.closest?.(sel)) setHovering(true); };
+    const onOut  = (e) => { if (isMouse(e) && e.target.closest?.(sel)) setHovering(false); };
+    const onDown = (e) => { if (isMouse(e)) setClicking(true); };
+    const onUp   = () => setClicking(false);
+    const onLeave = () => setVisible(false);
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerover', onOver);
+    document.addEventListener('pointerout', onOut);
+    window.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointerup', onUp);
+    document.documentElement.addEventListener('mouseleave', onLeave);
+
+    return () => {
+      document.documentElement.classList.remove('has-custom-cursor');
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerover', onOver);
+      document.removeEventListener('pointerout', onOut);
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
+      document.documentElement.removeEventListener('mouseleave', onLeave);
+    };
+  }, [enabled, mx, my]);
+
+  if (!enabled || !visible) return null;
 
   return (
     <>
-      {/* Inner dot — near-instant, mix-blend-difference inverts color under it */}
       <motion.div
         style={{
-          position: 'fixed',
+          position: 'fixed', top: 0, left: 0,
           x: dotX, y: dotY,
           translateX: '-50%', translateY: '-50%',
           zIndex: 9999, pointerEvents: 'none',
-          mixBlendMode: 'difference',
+          mixBlendMode: 'difference', willChange: 'transform',
         }}
       >
         <motion.div
@@ -61,13 +85,12 @@ export default function CustomCursor() {
         />
       </motion.div>
 
-      {/* Outer ring — slight lag for style */}
       <motion.div
         style={{
-          position: 'fixed',
+          position: 'fixed', top: 0, left: 0,
           x: ringX, y: ringY,
           translateX: '-50%', translateY: '-50%',
-          zIndex: 9998, pointerEvents: 'none',
+          zIndex: 9998, pointerEvents: 'none', willChange: 'transform',
         }}
       >
         <motion.div

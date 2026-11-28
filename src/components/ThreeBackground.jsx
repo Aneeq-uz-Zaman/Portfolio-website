@@ -1,5 +1,5 @@
 import React, { useRef, useMemo, useState, useEffect, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 
 function Particles({ count = 100 }) {
   const points = useRef();
@@ -41,10 +41,10 @@ function Particles({ count = 100 }) {
 function FloatingIco({ position, color, speed, scale }) {
   const mesh = useRef();
   const origY = position[1];
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!mesh.current) return;
-    mesh.current.rotation.x += 0.004 * speed;
-    mesh.current.rotation.y += 0.006 * speed;
+    mesh.current.rotation.x += 0.24 * speed * delta;
+    mesh.current.rotation.y += 0.36 * speed * delta;
     mesh.current.position.y = origY + Math.sin(state.clock.elapsedTime * 0.4 * speed) * 0.5;
   });
   return (
@@ -70,9 +70,21 @@ function RotatingKnot({ position }) {
   );
 }
 
+/* Render at ~30fps and only while the tab is visible: halves GPU work with no
+   visible difference for slow ambient motion, and keeps scrolling smooth. */
+function FrameLimiter({ fps }) {
+  const invalidate = useThree((st) => st.invalidate);
+  useEffect(() => {
+    const id = setInterval(() => { if (!document.hidden) invalidate(); }, 1000 / fps);
+    return () => clearInterval(id);
+  }, [fps, invalidate]);
+  return null;
+}
+
 function Scene({ light }) {
   return (
     <>
+      <FrameLimiter fps={light ? 24 : 30} />
       <ambientLight intensity={0.5} />
       <Particles count={light ? 45 : 120} />
       <FloatingIco position={[-5.5,  2,   -4]} color="#2ed3b7" speed={0.8} scale={0.9} />
@@ -98,7 +110,8 @@ export default function ThreeBackground() {
       <Canvas
         camera={{ position: [0, 0, 9], fov: 55 }}
         gl={{ antialias: false, alpha: true, powerPreference: 'default' }}
-        dpr={light ? 1 : [1, 1.25]}
+        dpr={1}
+        frameloop="demand"
       >
         <Suspense fallback={null}>
           <Scene light={light} />

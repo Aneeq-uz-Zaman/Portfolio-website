@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aneequzzaman.vercel.app/sitemap.xml

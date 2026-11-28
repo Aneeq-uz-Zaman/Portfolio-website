@@ -83,14 +83,10 @@ a {
   border-radius: 20px;
 }
 
-/* Backdrop blur over a live WebGL canvas is the biggest scroll-lag source:
-   only enable it (lighter) on capable desktop devices. */
-@media (hover: hover) and (pointer: fine) {
-  .glass-card { backdrop-filter: blur(8px); }
-}
-@media (hover: none), (pointer: coarse) {
-  .glass-card { background: rgba(10, 26, 38, 0.82); }
-}
+/* No backdrop-filter on cards: blurring over a continuously-rendering WebGL
+   canvas forces every card to re-blur each frame. A slightly more opaque
+   background looks the same and costs nothing. */
+.glass-card { background: rgba(10, 26, 38, 0.74); }
 
 .heading-gradient {
   background: linear-gradient(105deg, #8cf1de, #ffd2b3 60%, #ffe19a);
@@ -132,10 +128,11 @@ a {
 .left-1\/2 { left: 50%; }
 .-translate-x-1\/2 { transform: translateX(-50%); }
 .z-50 { z-index: 50; }
-.backdrop-blur-xl { backdrop-filter: blur(14px); }
-.backdrop-blur-lg { backdrop-filter: blur(10px); }
+/* Keep a light blur only on the single fixed navbar; everything else is flat. */
+.backdrop-blur-xl, .backdrop-blur-lg { backdrop-filter: none; background-color: rgba(7, 16, 24, 0.88); }
+nav .backdrop-blur-xl { backdrop-filter: blur(8px); }
 @media (hover: none), (pointer: coarse) {
-  .backdrop-blur-xl, .backdrop-blur-lg { backdrop-filter: none; background-color: rgba(7, 16, 24, 0.9); }
+  nav .backdrop-blur-xl { backdrop-filter: none; }
 }
 .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
 .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
@@ -443,11 +440,16 @@ nav { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* ── Hover glow on glass cards ───────────────────────────────────────────── */
 .glass-card {
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.25s ease;
 }
 .glass-card:hover {
-  box-shadow: 0 0 0 1px rgba(46,211,183,0.12), 0 20px 60px rgba(0,0,0,0.35);
+  border-color: rgba(46,211,183,0.3);
 }
+
+/* Smooth, GPU-friendly scrolling and rendering hints */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.glass-card { contain: layout paint; }
 
 /* ── Loading screen — no cursor flash ───────────────────────────────────── */
 

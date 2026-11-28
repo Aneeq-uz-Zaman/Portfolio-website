@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { staggerContainer, cardVariant, fadeInUp } from '../utils/motionVariants';
 
 const projects = [
@@ -145,52 +145,36 @@ const projects = [
   },
 ];
 
-/* ── 3-D tilt card ──────────────────────────────────────────────────────── */
+/* ── 3-D tilt card — motion values only, no React re-renders on mouse move ── */
 function TiltCard({ children, className }) {
   const ref = useRef(null);
-  const [tilt, setTilt]   = useState({ rotateX: 0, rotateY: 0 });
-  const [glare, setGlare] = useState({ x: 50, y: 50 });
-  const [lifted, setLifted] = useState(false);
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const lift = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 220, damping: 24 });
+  const sry = useSpring(ry, { stiffness: 220, damping: 24 });
+  const sl  = useSpring(lift, { stiffness: 260, damping: 26 });
+  const y = useTransform(sl, [0, 1], [0, -6]);
 
   const onMove = (e) => {
-    const el = ref.current;
-    if (!el) return;
-    const r   = el.getBoundingClientRect();
-    const x   = e.clientX - r.left;
-    const y   = e.clientY - r.top;
-    const rx  = ((y - r.height / 2) / (r.height / 2)) * -9;
-    const ry  = ((x - r.width  / 2) / (r.width  / 2)) *  9;
-    setTilt({ rotateX: rx, rotateY: ry });
-    setGlare({ x: (x / r.width) * 100, y: (y / r.height) * 100 });
+    if (e.pointerType !== 'mouse') return;
+    const r = ref.current.getBoundingClientRect();
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
   };
-
-  const onLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-    setLifted(false);
-  };
+  const enter = (e) => { if (e.pointerType === 'mouse') lift.set(1); };
+  const leave = () => { rx.set(0); ry.set(0); lift.set(0); };
 
   return (
     <motion.article
       ref={ref}
-      onMouseMove={onMove}
-      onMouseEnter={() => setLifted(true)}
-      onMouseLeave={onLeave}
-      animate={{ rotateX: tilt.rotateX, rotateY: tilt.rotateY, y: lifted ? -8 : 0, scale: lifted ? 1.03 : 1 }}
-      transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-      style={{ transformStyle: 'preserve-3d', transformOrigin: 'center center', position: 'relative' }}
+      onPointerMove={onMove}
+      onPointerEnter={enter}
+      onPointerLeave={leave}
+      style={{ rotateX: srx, rotateY: sry, y, transformPerspective: 1000, willChange: 'transform' }}
       className={className}
     >
-      {/* Glare overlay */}
-      <div
-        style={{
-          position: 'absolute', inset: 0, borderRadius: 'inherit', pointerEvents: 'none', zIndex: 1,
-          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.09) 0%, transparent 65%)`,
-          transition: 'background 0.08s',
-        }}
-      />
-      <div style={{ position: 'relative', zIndex: 2 }}>
-        {children}
-      </div>
+      {children}
     </motion.article>
   );
 }

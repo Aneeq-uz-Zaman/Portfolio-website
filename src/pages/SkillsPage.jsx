@@ -8,7 +8,8 @@ const skillCategories = [
     skills: [
       { name: 'Python',     level: 95, description: 'Advanced automation & data science' },
       { name: 'JavaScript', level: 85, description: 'Frontend & backend development' },
-      { name: 'C++',        level: 75, description: 'Algorithm & data structures' },
+      { name: 'TypeScript', level: 75, description: 'Typed full-stack apps with Next.js' },
+      { name: 'C / C++',    level: 78, description: 'Systems programming, DSA & OOP' },
       { name: 'SQL',        level: 80, description: 'Database management & queries' },
     ],
   },
@@ -20,7 +21,18 @@ const skillCategories = [
       { name: 'NumPy',      level: 90, description: 'Numerical computing' },
       { name: 'Selenium',   level: 95, description: 'Web automation & scraping' },
       { name: 'PyAutoGUI',  level: 80, description: 'Desktop automation' },
+      { name: 'Next.js',    level: 85, description: 'App Router, API routes, Vercel deploys' },
+      { name: 'MongoDB',    level: 82, description: 'Schema design, Atlas, multi-tenant data' },
       { name: 'Express.js', level: 70, description: 'Node.js web framework' },
+    ],
+  },
+  {
+    title: 'AI & Data Science', icon: '🤖',
+    skills: [
+      { name: 'RAG / LLM Apps',     level: 80, description: 'DocPilotAI, LifePilotAI with Groq & Llama 3' },
+      { name: 'Scikit-learn',       level: 78, description: 'Decision-tree models for accident severity' },
+      { name: 'Streamlit & Gradio', level: 85, description: 'Interactive ML and chatbot UIs' },
+      { name: 'Data Visualization', level: 85, description: 'Matplotlib & exploratory analysis' },
     ],
   },
   {

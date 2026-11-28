@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView, animate } from 'framer-motion';
+import GitHubLive from '../components/GitHubLive';
 import { staggerContainer, cardVariant, fadeInUp } from '../utils/motionVariants';
 
 /* ── Typewriter ───────────────────────────────────────────────────────────── */
@@ -278,6 +279,8 @@ export default function HomePage() {
             {featuredSkills.map((skill, i) => <SkillBar key={i} skill={skill} index={i} />)}
           </div>
         </motion.div>
+
+        <GitHubLive />
 
         {/* ── CTA Buttons ── */}
         <motion.div

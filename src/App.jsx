@@ -7,6 +7,7 @@ import ThreeBackground from './components/ThreeBackground';
 import CustomCursor from './components/CustomCursor';
 import LoadingScreen from './components/LoadingScreen';
 import ScrollProgress from './components/ScrollProgress';
+import CommandPalette from './components/CommandPalette';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ExperiencePage from './pages/ExperiencePage';
@@ -130,6 +131,7 @@ export default function App() {
         </main>
 
         <BackToTop />
+        <CommandPalette />
 
         <footer className="relative z-10 py-10 px-6 text-center border-t border-white/10 bg-black/20 backdrop-blur-xl">
           <motion.div

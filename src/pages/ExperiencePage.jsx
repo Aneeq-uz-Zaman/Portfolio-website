@@ -16,6 +16,43 @@ const experiences = [
     ],
     technologies: ['Python', 'Selenium', 'Pandas', 'BeautifulSoup', 'Excel/CSV'],
   },
+  {
+    title: 'Full-Stack & AI Product Builder',
+    company: 'Independent / Open Source',
+    period: '2025 – Present',
+    icon: '🚀',
+    achievements: [
+      'Built and deployed Dukaan360, a multi-tenant POS & inventory SaaS for local shops',
+      'Shipped Resume Studio, a CV-builder SaaS with email-verified auth and auto-save',
+      'Created DocPilotAI, a RAG chatbot over PDFs, live on Hugging Face Spaces',
+      'Built LifePilotAI, a Llama 3 powered study and freelancing assistant',
+    ],
+    technologies: ['Next.js', 'TypeScript', 'MongoDB', 'Python', 'Groq', 'Gradio'],
+  },
+  {
+    title: 'Software Engineering Team Project',
+    company: 'PUCIT, University of the Punjab',
+    period: 'Fall 2026',
+    icon: '👥',
+    achievements: [
+      'Group 07 full-stack Tic Tac Toe platform: accounts, matchmaking, chat, tournaments, leaderboards',
+      'Game AI opponent with easy, medium and hard difficulty levels',
+      'Production and staging environments on Vercel with team workflow',
+    ],
+    technologies: ['Next.js', 'TypeScript', 'MongoDB', 'Vercel', 'Agile'],
+  },
+  {
+    title: 'Systems Programming Coursework',
+    company: 'PUCIT, University of the Punjab',
+    period: '2025 – 2026',
+    icon: '🐧',
+    achievements: [
+      'Wrote a custom UNIX shell in C from scratch',
+      'Re-engineered the ls utility to learn file systems and process control',
+      'Low-level work in C and x86 Assembly (COAL)',
+    ],
+    technologies: ['C', 'Linux', 'Make', 'Assembly'],
+  },
 ];
 
 export default function ExperiencePage() {

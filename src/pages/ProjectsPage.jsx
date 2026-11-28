@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { staggerContainer, cardVariant, fadeInUp } from '../utils/motionVariants';
 
 const projects = [
@@ -19,6 +19,8 @@ const projects = [
     status: 'Completed',
     category: 'Frontend',
     icon: '🌐',
+    live: 'https://aneeqportfolio.vercel.app',
+    repo: 'https://github.com/Aneeq-uz-Zaman/Portfolio-website',
   },
   {
     title: 'Automated Report Generator',
@@ -37,12 +39,14 @@ const projects = [
     icon: '🏢',
   },
   {
-    title: 'MERN PasteApp',
-    description: 'Interactive dashboard for data visualization and analysis',
-    technologies: ['React', 'MongoDB', 'Express.js', 'Node.js'],
-    status: 'In Progress',
+    title: 'Notes Vault',
+    description: 'Notes app with email-code verification, secure HTTP-only JWT cookies, full CRUD and per-user scoped notes.',
+    technologies: ['Next.js', 'MongoDB', 'JWT', 'Vercel'],
+    status: 'Completed',
     category: 'Product',
     icon: '📋',
+    live: 'https://pasteapp-gold.vercel.app',
+    repo: 'https://github.com/Aneeq-uz-Zaman/PASTEAPP',
   },
   {
     title: 'POS Management System',
@@ -59,6 +63,85 @@ const projects = [
     status: 'Completed',
     category: 'Systems',
     icon: '🎮',
+  },
+  {
+    title: 'Dukaan360 — Multi-Tenant POS',
+    description: 'Multi-tenant POS & inventory system for local wholesale/retail shops: products, billing, customers, payments and reports in one dashboard.',
+    technologies: ['Next.js 15', 'React 19', 'MongoDB', 'Tailwind'],
+    status: 'Completed', category: 'Business App', icon: '🏪',
+    live: 'https://dukaan360.vercel.app',
+  },
+  {
+    title: 'Resume Studio — CV Builder SaaS',
+    description: 'Resume/CV builder with email-verified auth, drag-and-drop section ordering, auto-save and a real-time preview.',
+    technologies: ['Next.js 15', 'TypeScript', 'MongoDB Atlas', 'Auth.js'],
+    status: 'Completed', category: 'SaaS', icon: '📄',
+    live: 'https://resumifypilot.vercel.app',
+  },
+  {
+    title: 'Tic Tac Toe Platform (SE Project)',
+    description: 'Full-stack game platform with accounts, online play, matchmaking, chat, tournaments, leaderboards and an easy/medium/hard AI opponent.',
+    technologies: ['Next.js', 'TypeScript', 'MongoDB', 'Vercel'],
+    status: 'In Progress', category: 'Full Stack', icon: '❌',
+    live: 'https://se-project-g07.vercel.app',
+  },
+  {
+    title: 'DocPilotAI — RAG Chatbot',
+    description: 'Upload PDFs and ask questions about them. Retrieval-Augmented Generation with source transparency, deployed on Hugging Face Spaces.',
+    technologies: ['Python', 'RAG', 'Gradio', 'Groq'],
+    status: 'Completed', category: 'AI', icon: '🤖',
+    live: 'https://huggingface.co/spaces/ANEEQ-UZ-ZAMAN/DocPilotAI',
+    repo: 'https://github.com/Aneeq-uz-Zaman/DocPilotAI',
+  },
+  {
+    title: 'LifePilotAI — Study & Freelance Assistant',
+    description: 'Chatbot with Student, Freelancer and Motivation modes giving step-by-step guidance, powered by Llama 3 via Groq.',
+    technologies: ['Python', 'Gradio', 'Groq', 'Llama 3'],
+    status: 'Completed', category: 'AI', icon: '🧭',
+    repo: 'https://github.com/Aneeq-uz-Zaman/LifePilotAI',
+  },
+  {
+    title: 'Maze Path Finder',
+    description: 'Interactive visualiser for graph theory and recursion: build mazes and watch DFS explore and backtrack to find a path.',
+    technologies: ['JavaScript', 'HTML/CSS', 'DFS', 'Graph Theory'],
+    status: 'Completed', category: 'Algorithms', icon: '🧩',
+    live: 'https://maze-problem-blond.vercel.app',
+    repo: 'https://github.com/Aneeq-uz-Zaman/path-finder',
+  },
+  {
+    title: 'Traffic Accident Severity Predictor',
+    description: 'Decision Tree model predicting crash severity from weather, lighting, road and time data, with a Streamlit app and visual insights.',
+    technologies: ['Python', 'Scikit-learn', 'Streamlit', 'Pandas'],
+    status: 'Completed', category: 'Data Science', icon: '🚦',
+    repo: 'https://github.com/Aneeq-uz-Zaman/traffic_accidents_analysis',
+  },
+  {
+    title: 'Smart City Traffic Safety Analytics',
+    description: 'Exploratory data analysis of city traffic safety data to surface patterns behind accidents.',
+    technologies: ['Python', 'Jupyter', 'Pandas', 'Matplotlib'],
+    status: 'Completed', category: 'Data Science', icon: '🏙️',
+    repo: 'https://github.com/Aneeq-uz-Zaman/SMART-CITY-TRAFFIC-SAFETY-ANALYTICS',
+  },
+  {
+    title: 'Custom UNIX Shell in C',
+    description: 'A command-line interpreter built from scratch in C for the Operating Systems course, with a Makefile-driven build.',
+    technologies: ['C', 'Linux', 'Processes', 'Make'],
+    status: 'Completed', category: 'Systems', icon: '🐚',
+    repo: 'https://github.com/Aneeq-uz-Zaman/BSDSF24A033-OS-A03',
+  },
+  {
+    title: 'Gaming Hub',
+    description: 'Multi-page gaming platform with reviews, blogs, login/signup, contact page and an online games section.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    status: 'Completed', category: 'Frontend', icon: '🕹️',
+    repo: 'https://github.com/Aneeq-uz-Zaman/Gaming-Hub',
+  },
+  {
+    title: 'Fiverr Auto-Reload Bot',
+    description: 'GUI bot that refreshes the Fiverr page at random 2–15 minute intervals to keep a seller account active.',
+    technologies: ['Python', 'GUI', 'Automation'],
+    status: 'Completed', category: 'Automation', icon: '🔄',
+    repo: 'https://github.com/Aneeq-uz-Zaman/Fiver-auto-reload',
   },
 ];
 
@@ -113,6 +196,9 @@ function TiltCard({ children, className }) {
 }
 
 export default function ProjectsPage() {
+  const [filter, setFilter] = useState('All');
+  const categories = useMemo(() => ['All', ...Array.from(new Set(projects.map((p) => p.category)))], []);
+  const visible = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
   return (
     <div className="section-shell">
       <div className="max-w-7xl mx-auto relative z-10">
@@ -126,21 +212,44 @@ export default function ProjectsPage() {
         >
           <h1 className="text-4xl md:text-6xl font-black mb-6 heading-gradient">My Projects</h1>
           <p className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto">
-            20+ shipped projects across automation, web apps, data tooling, and business software
+            Automation, full-stack products, AI chatbots, data science and systems programming
           </p>
         </motion.div>
 
+        {/* Filter chips */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {categories.map((c) => (
+            <button
+              key={c}
+              onClick={() => setFilter(c)}
+              className={`relative px-4 py-1.5 rounded-full text-sm font-semibold border transition-colors ${
+                filter === c ? 'text-slate-900 border-transparent' : 'text-gray-300 border-white/20 hover:border-white/40'
+              }`}
+            >
+              {filter === c && (
+                <motion.span layoutId="filterPill" className="absolute inset-0 rounded-full bg-gradient-to-r from-[#2ed3b7] to-[#ff8a3d]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
+              )}
+              <span className="relative">{c}</span>
+            </button>
+          ))}
+        </div>
+
         {/* Grid */}
         <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
+          layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
           style={{ perspective: '1200px' }}
         >
-          {projects.map((project, i) => (
-            <motion.div key={i} variants={cardVariant}>
+          <AnimatePresence mode="popLayout">
+          {visible.map((project) => (
+            <motion.div
+              key={project.title}
+              layout
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
               <TiltCard className="glass-card p-6 h-full">
                 {/* Top row */}
                 <div className="flex items-center justify-between mb-4">
@@ -180,10 +289,28 @@ export default function ProjectsPage() {
                 </div>
 
                 <div className="h-px bg-white/10 my-4" />
-                <p className="text-sm text-gray-400">Built with a focus on reliability, speed, and maintainability.</p>
+                {(project.live || project.repo) ? (
+                  <div className="flex flex-wrap gap-3">
+                    {project.live && (
+                      <a href={project.live} target="_blank" rel="noopener noreferrer"
+                        className="px-4 py-1.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#2ed3b7] to-[#ff8a3d] text-slate-900">
+                        Live Demo ↗
+                      </a>
+                    )}
+                    {project.repo && (
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer"
+                        className="px-4 py-1.5 rounded-full text-sm font-semibold border border-white/25 text-white hover:bg-white/10 transition-colors">
+                        GitHub ↗
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-sm text-gray-400">Built with a focus on reliability, speed, and maintainability.</p>
+                )}
               </TiltCard>
             </motion.div>
           ))}
+          </AnimatePresence>
         </motion.div>
 
         {/* CTA */}

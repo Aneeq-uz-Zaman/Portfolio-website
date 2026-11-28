@@ -33,7 +33,7 @@ const stats = [
 
 const techs = [
   'Python', 'Data Science', 'Data Scraping', 'Web Automation',
-  'MERN STACK Development', 'C/C++', 'Desktop Automation',
+  'MERN & Next.js', 'AI / RAG Chatbots', 'C/C++', 'Desktop Automation',
 ];
 
 export default function AboutPage() {
